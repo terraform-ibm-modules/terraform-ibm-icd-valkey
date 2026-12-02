@@ -250,7 +250,7 @@ func TestRunFullyConfigurableSolutionSchematics(t *testing.T) {
 		BestRegionYAMLPath:         regionSelectionPath,
 		Prefix:                     fmt.Sprintf("%s-fc-da", icdShortType),
 		DeleteWorkspaceOnFail:      false,
-		WaitJobCompleteMinutes:     60,
+		WaitJobCompleteMinutes:     120,
 		CheckApplyResultForUpgrade: true,
 	})
 
@@ -268,6 +268,10 @@ func TestRunFullyConfigurableSolutionSchematics(t *testing.T) {
 					"secret_name": fmt.Sprintf("%s-cred-manager", options.Prefix),
 					"service_credentials_source_service_role_crn": "crn:v1:bluemix:public:iam::::role:Manager",
 				},
+				{
+					"secret_name": fmt.Sprintf("%s-cred-reader", options.Prefix),
+					"service_credentials_source_service_role_crn": "crn:v1:bluemix:public:iam::::role:Reader",
+				},
 			},
 		},
 	}
@@ -281,6 +285,11 @@ func TestRunFullyConfigurableSolutionSchematics(t *testing.T) {
 		{
 			"name":     "valkey-manager",
 			"role":     "Manager",
+			"endpoint": "private",
+		},
+		{
+			"name":     "valkey-reader",
+			"role":     "Reader",
 			"endpoint": "private",
 		},
 	}

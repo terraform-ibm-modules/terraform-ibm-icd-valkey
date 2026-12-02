@@ -16,7 +16,7 @@ You can specify a set of IAM credentials to connect to the database with the `se
 ### Options for service_credential_names
 
 - `name` (required): A unique human-readable name that identifies this resource key.
-- `role` (optional, default = `Writer`): The IAM service role assigned to the credential. Valid values are `Writer` and `Manager`.
+- `role` (optional, default = `Writer`): The IAM service role assigned to the credential. Valid values are `Manager`, `Writer` and `Reader`.
 - `endpoint` (optional, default = `private`): The endpoint type for the resource key. Valid value is `private` (Valkey only supports private endpoints).
 
 ### Example service credentials
@@ -31,6 +31,10 @@ You can specify a set of IAM credentials to connect to the database with the `se
   {
     "name": "valkey-manager-resource-key",
     "role": "Manager"
+  },
+  {
+    "name": "valkey-reader-resource-key",
+    "role": "Reader"
   }
 ]
 ```
@@ -59,7 +63,7 @@ In the configuration, specify the secret group name, whether it already exists o
 #### Options for service_credentials
 
 - `secret_name`: (required): A unique human-readable name of the secret to create.
-- `service_credentials_source_service_role_crn`: (required): The CRN of the role to give the service credential in the IBM Cloud Database service. Service credentials role CRNs can be found at https://cloud.ibm.com/iam/roles, select the IBM Cloud Database and select the role.
+- `service_credentials_source_service_role_crn`: (required): The CRN of the role to give the service credential in the IBM Cloud Database service. Service credentials role CRNs can be found at https://cloud.ibm.com/iam/roles, select the IBM Cloud Database and select the role. Valid roles are `Manager`, `Writer` and `Reader`.
 - `secret_labels`: (optional, default = `[]`): Labels of the secret to create. Up to 30 labels can be created. Labels can be 2 - 30 characters, including spaces. Special characters that are not permitted include the angled brackets (<>), comma (,), colon (:), ampersand (&), and vertical pipe character (|).
 - `secret_auto_rotation`: (optional, default = `true`): Whether to configure automatic rotation of service credential.
 - `secret_auto_rotation_unit`: (optional, default = `day`): Specifies the unit of time for rotation of a secret. Acceptable values are `day` or `month`.
