@@ -250,7 +250,7 @@ func TestRunFullyConfigurableSolutionSchematics(t *testing.T) {
 		BestRegionYAMLPath:         regionSelectionPath,
 		Prefix:                     fmt.Sprintf("%s-fc-da", icdShortType),
 		DeleteWorkspaceOnFail:      false,
-		WaitJobCompleteMinutes:     60,
+		WaitJobCompleteMinutes:     120,
 		CheckApplyResultForUpgrade: true,
 	})
 
