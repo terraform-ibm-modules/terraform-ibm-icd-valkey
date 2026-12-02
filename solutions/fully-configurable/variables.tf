@@ -90,7 +90,7 @@ variable "member_host_flavor" {
 }
 
 variable "service_credential_names" {
-  description = "A list of service credential resource keys to be created for the Valkey instance. [Learn more](https://github.com/terraform-ibm-modules/terraform-ibm-icd-valkey/blob/main/solutions/fully-configurable/DA-types.md#svc-credential-name)"
+  description = "A list of service credential resource keys to be created for the Valkey instance. Valid roles are `Manager`, `Writer` and `Reader`. [Learn more](https://github.com/terraform-ibm-modules/terraform-ibm-icd-valkey/blob/main/solutions/fully-configurable/DA-types.md#svc-credential-name)"
   type = list(object({
     name     = string
     role     = optional(string, "Writer")
@@ -270,10 +270,10 @@ variable "service_credential_secrets" {
   validation {
     condition = alltrue([
       for group in var.service_credential_secrets : alltrue([
-        for credential in group.service_credentials : can(regex(":(serviceRole|role):(Manager|Writer)$", credential.service_credentials_source_service_role_crn))
+        for credential in group.service_credentials : can(regex(":(serviceRole|role):(Manager|Writer|Reader)$", credential.service_credentials_source_service_role_crn))
       ])
     ])
-    error_message = "service_credentials_source_service_role_crn must end with `Manager` or `Writer` for Gen2 instances (for example `crn:v1:bluemix:public:iam::::role:Writer`)."
+    error_message = "`service_credentials_source_service_role_crn` must end with `Manager`, `Writer` or `Reader` (for example `crn:v1:bluemix:public:iam::::role:Writer`)."
   }
 
   validation {
